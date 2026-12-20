@@ -1,0 +1,749 @@
+{
+  "track": "nlp",
+  "model": "cointegrated/rubert-tiny2",
+  "revision": "e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae",
+  "dataset": "Babelscape/wikineural/ru",
+  "classes": [
+    "LOC",
+    "MISC",
+    "ORG",
+    "PER"
+  ],
+  "n_train": 92320,
+  "n_val": 11540,
+  "n_test": 11580,
+  "params_total": 29098929,
+  "baseline": {
+    "majority": {
+      "f1_micro": 0.5843722774656773,
+      "f1_macro": 0.5089478842707436,
+      "precision": 0.6450885454666048,
+      "recall": 0.5341021416803954
+    },
+    "random_head": {
+      "f1_micro": 0.029393424222334538,
+      "f1_macro": 0.028270139891322568,
+      "precision": 0.016691889635223688,
+      "recall": 0.12295442064799561
+    }
+  },
+  "final": {
+    "f1_micro": 0.8610800338363305,
+    "f1_macro": 0.8322518055664087,
+    "precision": 0.850611892824411,
+    "recall": 0.871809039672892,
+    "token_f1": 0.8737658960711819,
+    "per_type": {
+      "LOC": {
+        "precision": 0.9214799350498725,
+        "recall": 0.9242671009771987,
+        "f1": 0.9228714136368916,
+        "support": 8596
+      },
+      "MISC": {
+        "precision": 0.7444846888376687,
+        "recall": 0.763335584064821,
+        "f1": 0.7537922987164528,
+        "support": 2962
+      },
+      "ORG": {
+        "precision": 0.7482214661305289,
+        "recall": 0.7928548017043592,
+        "f1": 0.7698917886696371,
+        "support": 3051
+      },
+      "PER": {
+        "precision": 0.8621821164889254,
+        "recall": 0.9036973344797936,
+        "f1": 0.8824517212426531,
+        "support": 3489
+      }
+    },
+    "validation": {
+      "f1_micro": 0.8594026037561494,
+      "f1_macro": 0.8246858816895187,
+      "precision": 0.8507775924231825,
+      "recall": 0.8682042833607908,
+      "token_f1": 0.8704527501766931,
+      "per_type": {
+        "LOC": {
+          "precision": 0.9135982092893117,
+          "recall": 0.9222686702067563,
+          "f1": 0.9179129652535701,
+          "support": 8851
+        },
+        "MISC": {
+          "precision": 0.7214494875549048,
+          "recall": 0.7460257380772143,
+          "f1": 0.7335318198734648,
+          "support": 2642
+        },
+        "ORG": {
+          "precision": 0.7594623275557127,
+          "recall": 0.7922509225092251,
+          "f1": 0.7755102040816325,
+          "support": 2710
+        },
+        "PER": {
+          "precision": 0.8630471998043532,
+          "recall": 0.8807087596705765,
+          "f1": 0.8717885375494071,
+          "support": 4007
+        }
+      }
+    }
+  },
+  "ablation": {
+    "setting": "freeze_encoder",
+    "full_finetune": {
+      "f1_micro": 0.8594026037561494,
+      "train_seconds": 328.14498691899996,
+      "trainable_params": 29098929
+    },
+    "freeze_encoder": {
+      "f1_micro": 0.6339578702233513,
+      "train_seconds": 157.86110729799998,
+      "trainable_params": 2817
+    }
+  },
+  "errors": {
+    "counts": {
+      "correct": 15810,
+      "boundary": 629,
+      "type": 1336,
+      "missed": 435,
+      "spurious": 606
+    },
+    "fractions": {
+      "boundary": 0.20924817032601464,
+      "type": 0.4444444444444444,
+      "missed": 0.14471057884231536,
+      "spurious": 0.20159680638722555
+    },
+    "examples": {
+      "correct": [],
+      "boundary": [
+        {
+          "sentence_index": 92,
+          "sentence": "Позднее , в 2001 г. , он вновь возьмётся за театральную роль в хите лондонского Вест-Энда \" « Кошка на раскалённой крыше » \" Теннесси Уильямса .",
+          "gold_span": [
+            18,
+            23,
+            "MISC"
+          ],
+          "gold_text": "Кошка на раскалённой крыше »",
+          "pred_span": [
+            18,
+            19,
+            "MISC"
+          ],
+          "pred_text": "Кошка"
+        },
+        {
+          "sentence_index": 92,
+          "sentence": "Позднее , в 2001 г. , он вновь возьмётся за театральную роль в хите лондонского Вест-Энда \" « Кошка на раскалённой крыше » \" Теннесси Уильямса .",
+          "gold_span": [
+            24,
+            26,
+            "PER"
+          ],
+          "gold_text": "Теннесси Уильямса",
+          "pred_span": [
+            25,
+            26,
+            "PER"
+          ],
+          "pred_text": "Уильямса"
+        },
+        {
+          "sentence_index": 99,
+          "sentence": "В 1962 - 1966 годах был профессором микробиологии и заведующим отдела микробиологии медицинской школы Университета Питтсбурга ( Питтсбург ) , продолжая работать экспертом в ВОЗ .",
+          "gold_span": [
+            14,
+            15,
+            "LOC"
+          ],
+          "gold_text": "Университета",
+          "pred_span": [
+            14,
+            16,
+            "LOC"
+          ],
+          "pred_text": "Университета Питтсбурга"
+        },
+        {
+          "sentence_index": 133,
+          "sentence": "Экономико-географически Казахстан делится на Центральный , Западный , Восточный , Северный и Южный регионы .",
+          "gold_span": [
+            12,
+            13,
+            "LOC"
+          ],
+          "gold_text": "Южный",
+          "pred_span": [
+            12,
+            14,
+            "LOC"
+          ],
+          "pred_text": "Южный регионы"
+        },
+        {
+          "sentence_index": 195,
+          "sentence": "24 августа в матче против московского « Динамо » ( 1:1 ) дебютировал за новую команду .",
+          "gold_span": [
+            6,
+            9,
+            "ORG"
+          ],
+          "gold_text": "« Динамо »",
+          "pred_span": [
+            7,
+            9,
+            "ORG"
+          ],
+          "pred_text": "Динамо »"
+        }
+      ],
+      "type": [
+        {
+          "sentence_index": 11,
+          "sentence": "В 26 лет Ларго наследует огромную корпорацию и миллиардное состояние .",
+          "gold_span": [
+            3,
+            4,
+            "PER"
+          ],
+          "gold_text": "Ларго",
+          "pred_span": [
+            3,
+            4,
+            "LOC"
+          ],
+          "pred_text": "Ларго"
+        },
+        {
+          "sentence_index": 21,
+          "sentence": "Веспремским епископам издавна принадлежала привилегия короновать венгерских королев , из-за чего Веспрем называли « городом королев » .",
+          "gold_span": [
+            11,
+            12,
+            "LOC"
+          ],
+          "gold_text": "Веспрем",
+          "pred_span": [
+            11,
+            12,
+            "PER"
+          ],
+          "pred_text": "Веспрем"
+        },
+        {
+          "sentence_index": 23,
+          "sentence": "Чобручи ) и дойти до г .",
+          "gold_span": [
+            0,
+            1,
+            "LOC"
+          ],
+          "gold_text": "Чобручи",
+          "pred_span": [
+            0,
+            1,
+            "PER"
+          ],
+          "pred_text": "Чобручи"
+        },
+        {
+          "sentence_index": 26,
+          "sentence": "Семейство Маревые выделяется в системе Кронквиста и многих других классификациях растений .",
+          "gold_span": [
+            1,
+            2,
+            "LOC"
+          ],
+          "gold_text": "Маревые",
+          "pred_span": [
+            1,
+            2,
+            "PER"
+          ],
+          "pred_text": "Маревые"
+        },
+        {
+          "sentence_index": 27,
+          "sentence": "Героями мультсериала являются циничная девочка Мэнди , жизнерадостный дурачок Билли , и Смерть ( Грим ) .",
+          "gold_span": [
+            12,
+            13,
+            "MISC"
+          ],
+          "gold_text": "Смерть",
+          "pred_span": [
+            12,
+            13,
+            "PER"
+          ],
+          "pred_text": "Смерть"
+        }
+      ],
+      "missed": [
+        {
+          "sentence_index": 20,
+          "sentence": "Веспрем стал одной из первых епископских кафедр Венгрии , кафедра основана в 1009 году .",
+          "gold_span": [
+            0,
+            1,
+            "LOC"
+          ],
+          "gold_text": "Веспрем",
+          "pred_span": null,
+          "pred_text": null
+        },
+        {
+          "sentence_index": 54,
+          "sentence": "В польской Экстраклассе провёл 76 игр , забил два гола , бо́льшая часть его карьеры прошла на Украине .",
+          "gold_span": [
+            2,
+            3,
+            "ORG"
+          ],
+          "gold_text": "Экстраклассе",
+          "pred_span": null,
+          "pred_text": null
+        },
+        {
+          "sentence_index": 96,
+          "sentence": "Сток-он-Трент .",
+          "gold_span": [
+            0,
+            1,
+            "LOC"
+          ],
+          "gold_text": "Сток-он-Трент",
+          "pred_span": null,
+          "pred_text": null
+        },
+        {
+          "sentence_index": 97,
+          "sentence": "Чернокожий , имеет ямайское происхождение .",
+          "gold_span": [
+            3,
+            4,
+            "MISC"
+          ],
+          "gold_text": "ямайское",
+          "pred_span": null,
+          "pred_text": null
+        },
+        {
+          "sentence_index": 99,
+          "sentence": "В 1962 - 1966 годах был профессором микробиологии и заведующим отдела микробиологии медицинской школы Университета Питтсбурга ( Питтсбург ) , продолжая работать экспертом в ВОЗ .",
+          "gold_span": [
+            15,
+            16,
+            "LOC"
+          ],
+          "gold_text": "Питтсбурга",
+          "pred_span": null,
+          "pred_text": null
+        }
+      ],
+      "spurious": [
+        {
+          "sentence_index": 13,
+          "sentence": "С 1979 года на Украине лесосплав на реках запрещен , что закреплено в Водном кодексе Украины ( 1995 ) , ст .",
+          "gold_span": null,
+          "gold_text": null,
+          "pred_span": [
+            13,
+            15,
+            "MISC"
+          ],
+          "pred_text": "Водном кодексе"
+        },
+        {
+          "sentence_index": 44,
+          "sentence": "Вокруг щита воротник Древнейшего и благороднейшего ордена Чертополоха , со знаком Св .",
+          "gold_span": null,
+          "gold_text": null,
+          "pred_span": [
+            3,
+            4,
+            "LOC"
+          ],
+          "pred_text": "Древнейшего"
+        },
+        {
+          "sentence_index": 75,
+          "sentence": "- телевизионный аниме-сериал , снятый по мотивам манги авторства Юдзи Сиодзаки , которая , в свою очередь , основана на китайском романе Ло Гуаньчжуна « Троецарствие » написанном в XIV веке на основе реальных событий III века в Китае .",
+          "gold_span": null,
+          "gold_text": null,
+          "pred_span": [
+            25,
+            27,
+            "MISC"
+          ],
+          "pred_text": "Троецарствие »"
+        },
+        {
+          "sentence_index": 91,
+          "sentence": "Среди его предков числятся ирландцы , шотландцы , чехи , немцы , франкоканадцы .",
+          "gold_span": null,
+          "gold_text": null,
+          "pred_span": [
+            10,
+            11,
+            "MISC"
+          ],
+          "pred_text": "немцы"
+        },
+        {
+          "sentence_index": 97,
+          "sentence": "Чернокожий , имеет ямайское происхождение .",
+          "gold_span": null,
+          "gold_text": null,
+          "pred_span": [
+            0,
+            1,
+            "LOC"
+          ],
+          "pred_text": "Чернокожий"
+        }
+      ]
+    },
+    "unmatched_overlapping_predictions": {
+      "count": 202,
+      "examples": [
+        {
+          "sentence_index": 92,
+          "sentence": "Позднее , в 2001 г. , он вновь возьмётся за театральную роль в хите лондонского Вест-Энда \" « Кошка на раскалённой крыше » \" Теннесси Уильямса .",
+          "pred_span": [
+            24,
+            25,
+            "LOC"
+          ],
+          "pred_text": "Теннесси"
+        },
+        {
+          "sentence_index": 195,
+          "sentence": "24 августа в матче против московского « Динамо » ( 1:1 ) дебютировал за новую команду .",
+          "pred_span": [
+            6,
+            7,
+            "ORG"
+          ],
+          "pred_text": "«"
+        },
+        {
+          "sentence_index": 472,
+          "sentence": "\" Чемпионат мира по баскетболу 1970 \" - шестой чемпионат мира по баскетболу среди мужчин .",
+          "pred_span": [
+            1,
+            2,
+            "MISC"
+          ],
+          "pred_text": "Чемпионат"
+        },
+        {
+          "sentence_index": 505,
+          "sentence": "Его запись всех бетховенских концертов с Камерным оркестром Европы под управлением Николауса Арнонкура получила премию \" ECHO Classic \" , диск Чарлза Айвза - премию \" Грэмми \" .",
+          "pred_span": [
+            22,
+            23,
+            "MISC"
+          ],
+          "pred_text": "Айвза"
+        },
+        {
+          "sentence_index": 590,
+          "sentence": "На стадионе Сент-Хеленс проходят соревнования по крикету и регби ; на этом стадионе играет Крикетный клуб графства Гламорган .",
+          "pred_span": [
+            17,
+            18,
+            "LOC"
+          ],
+          "pred_text": "Гламорган"
+        }
+      ],
+      "note": "Дополнительные пересекающиеся предсказания показаны отдельно и не входят в пять основных категорий."
+    }
+  },
+  "device": "Tesla T4",
+  "train_time_sec": 328.14498691899996,
+  "fast_mode": false,
+  "bonus": {
+    "6.1": {
+      "sentences": 60,
+      "entities": 132,
+      "entity_counts": {
+        "PER": 24,
+        "LOC": 56,
+        "ORG": 34,
+        "MISC": 18
+      },
+      "split": "independent_manual_test",
+      "official_test_f1_micro": 0.8610800338363305,
+      "manual_test_metrics": {
+        "f1_micro": 0.688259109311741,
+        "f1_macro": 0.5401498294970162,
+        "precision": 0.7391304347826086,
+        "recall": 0.6439393939393939
+      },
+      "manual_minus_official_test_f1": -0.17282092452458953,
+      "annotation_guideline": "PER - people; ORG - organizations; LOC - geographic locations; MISC - titles of works, awards, festivals, events and languages. Mark the complete entity span; exclude surrounding punctuation; do not create nested or overlapping spans.",
+      "annotation_file": "artifacts/manual_ner_6_1.jsonl"
+    },
+    "6.2": {
+      "model_a": {
+        "id": "cointegrated/rubert-tiny2",
+        "revision": "e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae",
+        "validation_metrics": {
+          "f1_micro": 0.8594026037561494,
+          "f1_macro": 0.8246858816895187,
+          "precision": 0.8507775924231825,
+          "recall": 0.8682042833607908,
+          "token_f1": 0.8704527501766931,
+          "per_type": {
+            "LOC": {
+              "precision": 0.9135982092893117,
+              "recall": 0.9222686702067563,
+              "f1": 0.9179129652535701,
+              "support": 8851
+            },
+            "MISC": {
+              "precision": 0.7214494875549048,
+              "recall": 0.7460257380772143,
+              "f1": 0.7335318198734648,
+              "support": 2642
+            },
+            "ORG": {
+              "precision": 0.7594623275557127,
+              "recall": 0.7922509225092251,
+              "f1": 0.7755102040816325,
+              "support": 2710
+            },
+            "PER": {
+              "precision": 0.8630471998043532,
+              "recall": 0.8807087596705765,
+              "f1": 0.8717885375494071,
+              "support": 4007
+            }
+          }
+        },
+        "train_seconds": 328.14498691899996,
+        "parameters": 29098929,
+        "parameter_memory_mb": 111.00360488891602,
+        "checkpoint_weights_mb": 112.0849609375,
+        "inference": {
+          "sentences": 512,
+          "batch_size": 16,
+          "repeats": 10,
+          "mean_seconds_for_sample": 0.3715954595000085,
+          "milliseconds_per_sentence": 0.725772381835954,
+          "peak_cuda_memory_mb": 178.1884765625
+        }
+      },
+      "model_b": {
+        "id": "distilbert/distilbert-base-multilingual-cased",
+        "revision": "67ce44fb14b9e2e97346f65a607a738e0fbaff25",
+        "license": "apache-2.0",
+        "languages": 104,
+        "layers": 6,
+        "hidden_size": 768,
+        "validation_metrics": {
+          "f1_micro": 0.9049167782666923,
+          "f1_macro": 0.8781696779123951,
+          "precision": 0.9007562979487459,
+          "recall": 0.9091158704008786
+        },
+        "train_seconds": 1200.1872937259998,
+        "training_peak_cuda_memory_mb": 2612.64208984375,
+        "parameters": 134741001,
+        "parameter_memory_mb": 513.9961280822754,
+        "checkpoint_weights_mb": 516.7092533111572,
+        "inference": {
+          "sentences": 512,
+          "batch_size": 16,
+          "repeats": 10,
+          "mean_seconds_for_sample": 0.4877587444999335,
+          "milliseconds_per_sentence": 0.9526537978514327,
+          "peak_cuda_memory_mb": 662.79296875
+        }
+      },
+      "protocol": {
+        "train_sentences": 92320,
+        "validation_sentences": 11540,
+        "epochs": 3,
+        "max_length": 128,
+        "seed": 0,
+        "effective_batch_size": 32,
+        "comparison_physical_batch_size": 16,
+        "comparison_gradient_accumulation": 2,
+        "main_learning_rate": 0.0002,
+        "comparison_learning_rate": 3e-05,
+        "same_splits_and_label_alignment": true
+      }
+    },
+    "6.3": {
+      "original": {
+        "f1_micro": 0.8594026037561494,
+        "f1_macro": 0.8246858816895187,
+        "precision": 0.8507775924231825,
+        "recall": 0.8682042833607908
+      },
+      "lowercase": {
+        "f1_micro": 0.200359637595961,
+        "f1_macro": 0.20041998189438037,
+        "precision": 0.2705453866268211,
+        "recall": 0.15908841295991213
+      },
+      "typos_10pct": {
+        "f1_micro": 0.849114034134145,
+        "f1_macro": 0.8130577485031361,
+        "precision": 0.8405251264392554,
+        "recall": 0.857880285557386
+      },
+      "f1_drop": {
+        "lowercase": 0.6590429661601884,
+        "typos_10pct": 0.010288569622004418
+      }
+    },
+    "6.5": {
+      "curve": [
+        {
+          "threshold": 0.0,
+          "precision": 0.8507775924231825,
+          "recall": 0.8682042833607908,
+          "f1_micro": 0.8594026037561494
+        },
+        {
+          "threshold": 0.049999999999999996,
+          "precision": 0.8507775924231825,
+          "recall": 0.8682042833607908,
+          "f1_micro": 0.8594026037561494
+        },
+        {
+          "threshold": 0.09999999999999999,
+          "precision": 0.8507775924231825,
+          "recall": 0.8682042833607908,
+          "f1_micro": 0.8594026037561494
+        },
+        {
+          "threshold": 0.15,
+          "precision": 0.8507775924231825,
+          "recall": 0.8682042833607908,
+          "f1_micro": 0.8594026037561494
+        },
+        {
+          "threshold": 0.19999999999999998,
+          "precision": 0.8507775924231825,
+          "recall": 0.8682042833607908,
+          "f1_micro": 0.8594026037561494
+        },
+        {
+          "threshold": 0.24999999999999997,
+          "precision": 0.8507775924231825,
+          "recall": 0.8682042833607908,
+          "f1_micro": 0.8594026037561494
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.8508691674290942,
+          "recall": 0.8682042833607908,
+          "f1_micro": 0.8594493218450165
+        },
+        {
+          "threshold": 0.35,
+          "precision": 0.8512196435302353,
+          "recall": 0.8680944535969247,
+          "f1_micro": 0.8595742366982954
+        },
+        {
+          "threshold": 0.39999999999999997,
+          "precision": 0.8526253305272247,
+          "recall": 0.8676551345414607,
+          "f1_micro": 0.8600745760866607
+        },
+        {
+          "threshold": 0.44999999999999996,
+          "precision": 0.8544362041898987,
+          "recall": 0.8667764964305327,
+          "f1_micro": 0.8605621132404656
+        },
+        {
+          "threshold": 0.49999999999999994,
+          "precision": 0.8585990733169802,
+          "recall": 0.8649643053267435,
+          "f1_micro": 0.8617699357133087
+        },
+        {
+          "threshold": 0.5499999999999999,
+          "precision": 0.8660842640716576,
+          "recall": 0.8601867105985722,
+          "f1_micro": 0.8631254132686796
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.8729455320581141,
+          "recall": 0.8545853926414059,
+          "f1_micro": 0.8636678968837584
+        },
+        {
+          "threshold": 0.6499999999999999,
+          "precision": 0.8817621547591874,
+          "recall": 0.8485447556287754,
+          "f1_micro": 0.8648346112945653
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.8903942318874287,
+          "recall": 0.8409115870400878,
+          "f1_micro": 0.8649457749661094
+        },
+        {
+          "threshold": 0.7499999999999999,
+          "precision": 0.8999168448562604,
+          "recall": 0.8320153761669412,
+          "f1_micro": 0.8646350510757291
+        },
+        {
+          "threshold": 0.7999999999999999,
+          "precision": 0.9096279154740881,
+          "recall": 0.8202635914332784,
+          "f1_micro": 0.8626375212959487
+        },
+        {
+          "threshold": 0.85,
+          "precision": 0.9214245336348219,
+          "recall": 0.8056013179571664,
+          "f1_micro": 0.8596290762063813
+        },
+        {
+          "threshold": 0.8999999999999999,
+          "precision": 0.9337774294670846,
+          "recall": 0.7851729818780889,
+          "f1_micro": 0.8530517272239126
+        },
+        {
+          "threshold": 0.95,
+          "precision": 0.9530900447427293,
+          "recall": 0.7486545853926414,
+          "f1_micro": 0.838592606261918
+        }
+      ],
+      "best_threshold": {
+        "threshold": 0.7,
+        "precision": 0.8903942318874287,
+        "recall": 0.8409115870400878,
+        "f1_micro": 0.8649457749661094
+      },
+      "threshold_zero": {
+        "threshold": 0.0,
+        "precision": 0.8507775924231825,
+        "recall": 0.8682042833607908,
+        "f1_micro": 0.8594026037561494
+      },
+      "f1_gain": 0.005543171209959952
+    }
+  }
+}
